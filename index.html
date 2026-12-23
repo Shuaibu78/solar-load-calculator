@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solar load calculator</title>
+<meta name="description" content="Free solar load calculator. List your appliances to get your total load, inverter size in kW, battery bank in kWh and number of solar panels, for grid backup or fully off grid.">
+<meta property="og:title" content="Solar load calculator"><meta property="og:description" content="Work out your total load, inverter, battery and solar panels, for grid backup or off grid."><meta property="og:type" content="website">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/style.css"></head><body>
+<header class="band"><h1>Solar load calculator</h1>
+<dl class="tot"><div><dt>Total load, all on</dt><dd id="tw"></dd></div><div><dt>Energy per day</dt><dd id="te"></dd></div><div><dt>Peak when a motor starts</dt><dd id="ts"></dd></div></dl></header>
+<main><div class="two" aria-label="Recommended systems">
+<section class="set" id="basic"><div><h3>Basic setup</h3><p id="bd"></p></div><svg id="bs" viewBox="0 0 400 236" role="img" aria-label="House with grid supply, inverter, batteries and panels"></svg><dl class="out" id="bo"></dl></section>
+<section class="set" id="off"><div><h3>Off grid</h3><p id="od"></p></div><svg id="os" viewBox="0 0 400 236" role="img" aria-label="House without grid supply, with inverter, batteries and panels"></svg><dl class="out" id="oo"></dl></section></div>
+<section class="band"><h2>Your appliances</h2><p class="soft">This starts with a sample home. Change it to match yours. The watts are typical figures, so use the number on each label where you can. If some of an appliance run for longer or shorter than the rest, choose “Set different hours for some”.</p>
+<div class="bar"><label>Add an appliance<select id="add"></select></label><label>Or start from a typical place<select id="pre"><option value="">Choose…</option><option value="room">One room</option><option value="home">Family home</option><option value="ac">Large home with air conditioning</option><option value="shop">Small shop or office</option></select></label><button id="clear">Clear all</button><button id="copy">Copy results</button></div>
+<div id="note" role="status"></div>
+<div class="row head" aria-hidden="true"><span>Appliance</span><span>Watts each</span><span>Quantity</span><span>Hours a day</span><span>Motor</span><span>In basic</span><span class="kwh">kWh a day</span><span></span></div>
+<div id="rows"></div></section>
+<section class="band how"><h2>Settings</h2><div class="opts" id="opts">
+<label>Battery type<select id="bat"><option value="li">Lithium (LiFePO4)</option><option value="pb">Lead-acid, tubular or AGM</option></select></label>
+<label>Longest power cut, basic setup (hours)<input id="cut" type="number" min="1" max="24" inputmode="decimal"></label>
+<label>Days without sun, off grid<input id="days" type="number" min="0.5" max="7" step="0.5" inputmode="decimal"></label>
+<label>Peak sun hours a day<input id="sun" type="number" min="1" max="8" step="0.1" inputmode="decimal"></label>
+<label>Most load running at once (%)<input id="div" type="number" min="30" max="100" inputmode="numeric"></label>
+<label>Spare inverter capacity (%)<input id="mar" type="number" min="0" max="100" inputmode="numeric"></label>
+<label>Solar panel size (watts)<input id="pan" type="number" min="50" max="800" inputmode="numeric"></label></div></section>
+<section class="band how"><h2>How the sizes are worked out</h2><ul>
+<li><strong>Inverters are rated in kW, batteries in kWh.</strong> kW is how much can run at once. kWh is how long it lasts.</li>
+<li><strong>Inverter:</strong> the load running at once plus spare capacity, rounded up to a common size. It must also carry a motor starting at 3 times its running watts, assuming the inverter can briefly give twice its rating. Check that on the datasheet.</li>
+<li><strong>Basic battery:</strong> ticked appliances for the length of the power cut. Each runs its full daily hours, up to that length. Fridges and freezers from the list switch on and off, so they count in proportion.</li>
+<li><strong>Off-grid battery:</strong> every appliance for the days without sun.</li>
+<li><strong>Battery losses:</strong> 10% is lost in the inverter. Lithium is used to 90% of capacity and lead-acid to 50%. The bank is also made large enough to supply the running load safely: up to half its capacity per hour for lithium, a fifth for lead-acid.</li>
+<li><strong>Panels:</strong> enough to replace that energy in one day, with 25% lost to heat, dust and wiring. Use the sun hours of your worst month if you are off grid. Check that the inverter’s solar input can take this many panels, because small inverters often need a separate charge controller.</li></ul>
+<p class="soft">Use this to plan and compare quotes. Have a qualified installer confirm cable, fuse and earthing sizes and the final design.</p></section>
+<div id="dock" aria-hidden="true"></div></main>
+<script type="module" src="/app.js"></script></body></html>
